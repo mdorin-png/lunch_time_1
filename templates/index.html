@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lunch Time</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main class="container">
+    <header>
+        <h1>🍽 Lunch Time</h1>
+        <p>Choose your lunch time. No account required.</p>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <div class="flash {{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endwith %}
+
+    <section class="card">
+        <form method="post">
+            <label for="name">Your name</label>
+            <input id="name" name="name" type="text" placeholder="e.g. Michael" required maxlength="100">
+
+            <label for="lunch_date">Date</label>
+            <input id="lunch_date" name="lunch_date" type="date"
+                   value="{{ lunch_date }}" min="{{ today }}" required
+                   onchange="window.location='/?lunch_date=' + this.value">
+
+            <label>Lunch time</label>
+            <div class="times">
+            {% for time in lunch_times %}
+                {% if time in booked %}
+                    <button type="button" class="time booked" disabled>
+                        {{ time }}<span>{{ booked[time] }}</span>
+                    </button>
+                {% else %}
+                    <button type="submit" name="lunch_time" value="{{ time }}" class="time">
+                        {{ time }}
+                    </button>
+                {% endif %}
+            {% endfor %}
+            </div>
+        </form>
+    </section>
+
+    <a class="secondary" href="{{ url_for('bookings') }}">View all bookings →</a>
+</main>
+</body>
+</html>

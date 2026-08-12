@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bookings</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main class="container">
+    <header>
+        <h1>Lunch bookings</h1>
+        <a class="secondary" href="{{ url_for('index') }}">← Back to lunch times</a>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <div class="flash {{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endwith %}
+
+    <section class="card">
+        {% if bookings %}
+        <table>
+            <thead>
+                <tr><th>Date</th><th>Time</th><th>Name</th><th>Action</th></tr>
+            </thead>
+            <tbody>
+            {% for booking in bookings %}
+                <tr>
+                    <td>{{ booking["lunch_date"] }}</td>
+                    <td>{{ booking["lunch_time"] }}</td>
+                    <td>{{ booking["name"] }}</td>
+                    <td>
+                        <form method="post" action="{{ url_for('cancel', booking_id=booking['id']) }}"
+                              onsubmit="return confirm('Cancel this booking?')">
+                            <button class="cancel" type="submit">Cancel</button>
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+            <p>No bookings yet.</p>
+        {% endif %}
+    </section>
+</main>
+</body>
+</html>
